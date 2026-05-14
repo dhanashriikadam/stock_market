@@ -172,7 +172,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 # TAB 1: Stock Forecasting
 with tab1:
     st.markdown('<div class="section-header">📈 Stock Price Forecast</div>', unsafe_allow_html=True)
-    st.plotly_chart(plot_stock_forecast(df_stock, future_prices, future_dates), use_container_width=True)
+    st.plotly_chart(plot_stock_forecast(df_stock, future_prices, future_dates), width='stretch')
 
     col_a, col_b, col_c = st.columns(3)
     with col_a:
@@ -207,7 +207,7 @@ with tab1:
 # TAB 2: EDA & Indicators (MACD FIXED with Debug)
 with tab2:
     st.markdown('<div class="section-header">🕯️ Candlestick Chart with Technical Indicators</div>', unsafe_allow_html=True)
-    st.plotly_chart(plot_candlestick(df_ind), use_container_width=True)
+    st.plotly_chart(plot_candlestick(df_ind), width='stretch')
 
     st.markdown('<div class="section-header">📉 MACD Indicator</div>', unsafe_allow_html=True)
     
@@ -215,7 +215,7 @@ with tab2:
     st.caption("**Debug: Available Columns in df_ind**")
     st.write(df_ind.columns.tolist())
     
-    st.plotly_chart(plot_macd(df_ind), use_container_width=True)
+    st.plotly_chart(plot_macd(df_ind), width='stretch')
 
     st.markdown('<div class="section-header">📊 Technical Analysis Summary</div>', unsafe_allow_html=True)
     ma20 = round(float(df_ind['MA20'].iloc[-1]), 2) if 'MA20' in df_ind.columns else "N/A"
@@ -237,13 +237,13 @@ with tab2:
 # TAB 3: Customer Segmentation
 with tab3:
     st.markdown('<div class="section-header">👥 Customer Segments — Income vs Investment</div>', unsafe_allow_html=True)
-    st.plotly_chart(plot_customer_segments(df_cust), use_container_width=True)
+    st.plotly_chart(plot_customer_segments(df_cust), width='stretch')
 
     col_l, col_r = st.columns([2, 1])
     with col_l:
         st.markdown('<div class="section-header">📋 Customer Data Sample</div>', unsafe_allow_html=True)
         cols_show = [c for c in ['customer_id','segment','age','income','investment_amount','past_returns'] if c in df_cust.columns]
-        st.dataframe(df_cust[cols_show].head(10), use_container_width=True)
+        st.dataframe(df_cust[cols_show].head(10), width='stretch')
     with col_r:
         st.markdown('<div class="section-header">📊 Segment Stats</div>', unsafe_allow_html=True)
         if 'segment' in df_cust.columns:
@@ -263,10 +263,10 @@ with tab4:
     col_l, col_r = st.columns([3, 2])
     with col_l:
         radar = plot_segment_radar(df_cust)
-        if radar: st.plotly_chart(radar, use_container_width=True)
+        if radar: st.plotly_chart(radar, width='stretch')
     with col_r:
         donut = plot_segment_distribution(df_cust)
-        if donut: st.plotly_chart(donut, use_container_width=True)
+        if donut: st.plotly_chart(donut, width='stretch')
 
     st.markdown('<div class="section-header">🃏 Investor Profile Cards</div>', unsafe_allow_html=True)
     p1, p2, p3 = st.columns(3)
@@ -320,7 +320,7 @@ with tab5:
             past_return = st.slider("📈 Expected Return (%)", -10, 30, 10)
 
         st.markdown("---")
-        submitted = st.form_submit_button("🚀 Analyze & Get Recommendation", use_container_width=True)
+        submitted = st.form_submit_button("🚀 Analyze & Get Recommendation", width='stretch')
 
     if submitted:
         risk_score = {"Low": 0, "Medium": 1, "High": 2}[risk]
@@ -375,7 +375,7 @@ with tab5:
         st.markdown('<div class="section-header">📋 All Customer Recommendations</div>', unsafe_allow_html=True)
         with st.spinner("Generating full recommendations table..."):
             recs = generate_recommendations()
-        st.dataframe(recs, use_container_width=True)
+        st.dataframe(recs, width='stretch')
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("---")

@@ -86,7 +86,7 @@ def train_forecast_model():
     rmse = np.sqrt(mean_squared_error(y_test, y_pred))
     mape = np.mean(np.abs((y_test.values - y_pred) / (y_test.values + 1e-9))) * 100
 
-    metrics = {'MAE': round(mae, 2), 'RMSE': round(rmse, 2), 'MAPE': round(mape, 2)}
+    metrics = {'MAE': round(float(mae), 2), 'RMSE': round(float(rmse), 2), 'MAPE': round(float(mape), 2)}
 
     if not os.path.exists("models"):
         os.makedirs("models")
@@ -123,5 +123,6 @@ def get_model_metrics():
         return {'MAE': 'N/A', 'RMSE': 'N/A', 'MAPE': 'N/A'}
     saved = joblib.load(MODEL_PATH)
     if len(saved) == 3:
-        return saved[2]
+        m = saved[2]
+        return {k: round(float(v), 2) if v != 'N/A' else v for k, v in m.items()}
     return {'MAE': 'N/A', 'RMSE': 'N/A', 'MAPE': 'N/A'}
